@@ -40,3 +40,8 @@ The Vercel build failure was caused by Node 24 refusing type-stripping for `@man
 - `demo/wrangler.toml` (pre-existing Cloudflare Pages config)
 - `demo/vercel.json`
 - `demo/manic.config.ts`
+
+## Baseline failures (pre-existing, not introduced by this PR)
+
+- `Framework Integration` fails on unmodified `main` too (workflow run `47785410607`, `workflow_dispatch` on `main`): `No files found to lint. Please check your paths and ignore patterns.` → `Lint failed` during `demo` build. This is the same class of failure as the PR run `47785121742`; the additive patch does not modify `demo/.oxlintrc.json` or `demo/manic.config.ts`.
+- `Vercel` deployment fails on `main` baseline deployment `dpl_FEEATQGbMEwYqW3ApTqcH8AdZ7kh` (state `ERROR`) and on this PR's deployment `dpl_79Znizmm7ww4WstAXqcWiBQActzQ` with the same root cause: `ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING` for `@manicjs/lint/src/index.ts` under `node_modules`. This PR does not change `demo/vercel.json` or Vercel project settings.
