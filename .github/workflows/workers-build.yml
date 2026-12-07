@@ -23,7 +23,12 @@ jobs:
 
       - name: Install demo dependencies
         working-directory: demo
-        run: bun install
+        run: |
+          # The repository root declares Bun workspaces that are not present in this checkout.
+          # Temporarily hide it so Bun installs demo's own dependencies.
+          mv ../package.json ../package.json.bak
+          bun install
+          mv ../package.json.bak ../package.json
 
       - name: Lint demo for Workers
         working-directory: demo
