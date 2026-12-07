@@ -1,0 +1,34 @@
+name: CI - Manic Workers Build
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'demo/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-workers:
+    runs-on: ubuntu-latest
+    name: Build Manic Workers Bundle
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+
+      - name: Install demo dependencies
+        working-directory: demo
+        run: bun install
+
+      - name: Lint demo for Workers
+        working-directory: demo
+        run: bun run lint:workers
+
+      - name: Build Workers bundle
+        working-directory: demo
+        run: bun run build:workers
