@@ -123,6 +123,11 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      # Oxlint loads demo/.oxlintrc.json jsPlugins via `node` from PATH; the
+      # published @manicjs/lint entrypoint is TS source that only Bun can load.
+      - name: Use Bun as the JS plugin runtime
+        run: echo "${{ github.workspace }}/scripts/dev/bun-node-shim" >> "$GITHUB_PATH"
+
       - name: Run workspace package tests (bun run test)
         run: bun run test
 

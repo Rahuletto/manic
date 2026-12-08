@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createServer } from 'node:net';
 import {
+  bunNodeShimDir,
   cliEntry,
   demoSourceDir,
   newFixtureRoot,
@@ -13,7 +14,7 @@ import {
 export const smokeEnv = {
   ...process.env,
   MANIC_TUI_SUPPRESS_SERVER_INFO: '1',
-  PATH: `${join(repoRoot, 'node_modules', '.bin')}:${process.env.PATH ?? ''}`,
+  PATH: `${bunNodeShimDir}:${join(repoRoot, 'node_modules', '.bin')}:${process.env.PATH ?? ''}`,
   NO_PROXY: `127.0.0.1,localhost,${process.env.NO_PROXY ?? ''}`,
 };
 
@@ -120,6 +121,10 @@ export const createDemoFixture = async (port = 6070) => {
           '@manicjs/seo': `file:${join(pluginsRoot, 'seo')}`,
           '@manicjs/sitemap': `file:${join(pluginsRoot, 'sitemap')}`,
           '@manicjs/tailwind': `file:${join(pluginsRoot, 'tailwind')}`,
+          // Fixtures now live in the OS temp dir, so the demo/.oxlintrc.json
+          // jsPlugins specifier must resolve inside the fixture itself instead
+          // of leaking from the repo-root node_modules.
+          '@manicjs/lint': '^1.1.0',
           react: '^19.2.5',
           'react-dom': '^19.2.5',
           hono: '^4.12.14',
