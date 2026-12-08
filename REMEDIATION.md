@@ -101,3 +101,6 @@ All run from `/tmp/opencode/manic-fix` unless noted; branch
 - PR URL: https://github.com/Rahuletto/manic/pull/21 (target `main`, created
   with `gh pr create --base main --head fix/framework-integration-lint` → EXIT=0).
 - Independent review: `AGENT_RESULT-reviewer.md` → APPROVED, no blocking findings.
+- Live PR check: `gh run watch 48012445899 --interval 15 --exit-status` → EXIT=0;
+  Framework Integration conclusion `success` on head `322d526`
+  (https://github.com/Rahuletto/manic/actions/runs/48012445899).
