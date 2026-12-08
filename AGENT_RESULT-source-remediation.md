@@ -61,8 +61,8 @@ From `/tmp/opencode/manic-fix`:
 - `git status --short demo/.oxlintrc.json` → empty (unchanged).
 
 ## Commit
-- Fix commit: PENDING-FILL-AFTER-COMMIT
-- Docs hash-recording commit: PENDING
+- Fix commit: `a96dae12f25aca2d951a2f3b589e1bb98c25eeac`
+- Docs hash-recording commit: see `git log -1` (HEAD)
 - Push/PR: NOT DONE. PR URL: PENDING (boss fills).
 
 ## Caveats

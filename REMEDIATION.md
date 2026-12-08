@@ -95,7 +95,7 @@ All run from `/tmp/opencode/manic-fix` unless noted; branch
    - Shim: `sh -n scripts/dev/bun-node-shim/node` → EXIT=0; mode `755`.
 
 ## Local commit
-- Fix commit: PENDING-FILL-AFTER-COMMIT
-- Follow-up bookkeeping commit (records the fix hash in docs): PENDING
+- Fix commit: `a96dae12f25aca2d951a2f3b589e1bb98c25eeac`
+- Follow-up bookkeeping commit (records the fix hash in docs): see `git log -1`
 - Push / PR: NOT DONE — boss reviews and pushes.
 - PR URL: PENDING
