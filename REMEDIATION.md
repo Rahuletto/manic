@@ -97,5 +97,7 @@ All run from `/tmp/opencode/manic-fix` unless noted; branch
 ## Local commit
 - Fix commit: `a96dae12f25aca2d951a2f3b589e1bb98c25eeac`
 - Follow-up bookkeeping commit (records the fix hash in docs): see `git log -1`
-- Push / PR: NOT DONE — boss reviews and pushes.
-- PR URL: PENDING
+- Push: `git push -u origin fix/framework-integration-lint` → EXIT=0 (new remote branch).
+- PR URL: https://github.com/Rahuletto/manic/pull/21 (target `main`, created
+  with `gh pr create --base main --head fix/framework-integration-lint` → EXIT=0).
+- Independent review: `AGENT_RESULT-reviewer.md` → APPROVED, no blocking findings.
