@@ -1,15 +1,11 @@
-import { mkdir, mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 export const repoRoot = join(import.meta.dir, '..', '..', '..', '..');
 export const demoSourceDir = join(repoRoot, 'demo');
-export const cliEntry = join(
-  repoRoot,
-  'core',
-  'src',
-  'cli',
-  'index.ts'
-);
+export const bunNodeShimDir = join(repoRoot, 'scripts', 'dev', 'bun-node-shim');
+export const cliEntry = join(repoRoot, 'core', 'src', 'cli', 'index.ts');
 
 const timingWarnings: string[] = [];
 const trackedProcesses = new Set<ReturnType<typeof Bun.spawn>>();
@@ -42,9 +38,10 @@ export const recordTiming = (
 };
 
 export const newFixtureRoot = async () => {
-  const fixtureBase = join(repoRoot, '.tmp');
-  await mkdir(fixtureBase, { recursive: true });
-  const fixtureRoot = await mkdtemp(join(fixtureBase, 'manic-smoke-'));
+  // Keep fixtures outside the repo: the root .gitignore excludes `.tmp`, which
+  // makes oxlint 1.97+ (freshly resolved by `bun install` in a fixture) find
+  // zero files for "." even though the fixture files exist.
+  const fixtureRoot = await mkdtemp(join(tmpdir(), 'manic-smoke-'));
   trackCleanupDir(fixtureRoot);
   return fixtureRoot;
 };

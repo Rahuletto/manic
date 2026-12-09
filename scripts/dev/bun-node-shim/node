@@ -1,0 +1,7 @@
+#!/bin/sh
+# Oxlint loads JS plugins (demo/.oxlintrc.json jsPlugins -> @manicjs/lint) by
+# spawning `node` from PATH. That package ships TypeScript source as its main,
+# which stock Node cannot load from node_modules. Bun can, so hand `node` calls
+# to Bun for framework lint runs. This shim is only added by the integration
+# test environment and the Framework Integration CI jobs; nothing else changes.
+exec bun "$@"
