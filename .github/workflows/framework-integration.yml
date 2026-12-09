@@ -37,6 +37,11 @@ jobs:
       - name: Install dependencies
         run: bun install
 
+      # Oxlint loads demo/.oxlintrc.json jsPlugins via `node` from PATH; the
+      # published @manicjs/lint entrypoint is TS source that only Bun can load.
+      - name: Use Bun as the JS plugin runtime
+        run: echo "${{ github.workspace }}/scripts/dev/bun-node-shim" >> "$GITHUB_PATH"
+
       - name: Run integration tests
         run: bun run test:integration
 
