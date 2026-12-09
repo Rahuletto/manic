@@ -9,7 +9,11 @@
     "start": "manic start",
     "deploy": "manic deploy",
     "lint": "manic lint",
-    "format": "manic fmt"
+    "format": "manic fmt",
+    "build:workers": "bun scripts/build-workers.ts",
+    "lint:workers": "oxlint --config .oxlintrc.workers.json .",
+    "deploy:workers": "wrangler deploy --config wrangler.workers.jsonc",
+    "dry-run:workers": "wrangler deploy --dry-run --config wrangler.workers.jsonc"
   },
   "dependencies": {
     "@manicjs/api-docs": "^1.0.5",
